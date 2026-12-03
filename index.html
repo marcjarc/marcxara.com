@@ -36,7 +36,7 @@
       overflow-x: hidden;
     }
 
-    /* Capa com textura em assets/capa-textura.jpg e véu mais leve para aparecer o relevo */
+    /* Capa com textura em ~90% da escala e véu escuro reforçado em +5% */
     .moleskine {
       position: relative;
       width: 100%;
@@ -46,13 +46,19 @@
       background-image:
         linear-gradient(
           160deg,
-          rgba(18, 18, 21, 0.32) 0%,
-          rgba(12, 12, 14, 0.45) 100%
+          rgba(18, 18, 21, 0.37) 0%,
+          rgba(12, 12, 14, 0.50) 100%
         ),
         url("assets/capa-textura.jpg");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      background-size:
+        100% 100%,
+        90% auto;
+      background-position:
+        center,
+        top left;
+      background-repeat:
+        no-repeat,
+        repeat;
       border-radius: 10px 26px 26px 10px;
       box-shadow:
         -6px 0 0 #0a0a0c,
@@ -116,7 +122,7 @@
       filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
     }
 
-    /* Adesivo 1: Marc Xará (sem a fita em cima) */
+    /* Adesivo 1: Marc Xará */
     .sticker-name {
       align-self: flex-start;
       background: var(--paper);
@@ -194,42 +200,4 @@
       color: var(--ink);
       padding: 16px 24px;
       border-radius: 3px;
-      border: 2px solid #ffffff;
-      border-left: 6px solid var(--pen-red);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
-      transform: rotate(3.8deg);
-    }
-
-    .sticker-writing .label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
-    }
-
-    @media (max-width: 480px) {
-      body {
-        padding: 12px;
-      }
-      .moleskine {
-        min-height: 640px;
-        padding: 28px 26px 28px 30px;
-      }
-      .bottom-stickers {
-        justify-content: center;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <main class="moleskine" aria-label="Capa do caderno de Marc Xará">
-    <div class="spine-crease"></div>
-
-    <div class="stickers-stage">
-      <!--
-        Para usar PNG:
-        <a href="sobre.html" class="sticker" style="transform: rotate(-3deg);" title="Sobre Marc Xará, CV e Contatos">
-          <img src="assets/adesivo-marc-xara.png" alt="Marc Xará" class="sticker-png">
-        </a>
-      -->
+      border: 2px
