@@ -6,7 +6,7 @@
   <title>Marc Xará — Caderno</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Space+Grotesk:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --cover-bg: #141416;
@@ -36,7 +36,7 @@
       overflow-x: hidden;
     }
 
-    /* Capa com textura reforçada de caderno */
+    /* Capa com textura real via imagem em assets/ + escurecimento suave */
     .moleskine {
       position: relative;
       width: 100%;
@@ -44,35 +44,21 @@
       min-height: 740px;
       background-color: var(--cover-bg);
       background-image:
-        radial-gradient(circle at 75% 18%, rgba(255, 255, 255, 0.055), transparent 45%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.35) 100%),
-        radial-gradient(rgba(255, 255, 255, 0.045) 0.8px, transparent 0.8px),
-        radial-gradient(rgba(0, 0, 0, 0.55) 1px, transparent 1px),
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.012) 0px,
-          rgba(255, 255, 255, 0.012) 1px,
-          transparent 1px,
-          transparent 4px
-        );
-      background-size:
-        100% 100%,
-        100% 100%,
-        5px 5px,
-        7px 7px,
-        4px 4px;
-      background-position:
-        0 0,
-        0 0,
-        0 0,
-        2px 3px,
-        0 0;
+        linear-gradient(
+          160deg,
+          rgba(18, 18, 21, 0.72) 0%,
+          rgba(12, 12, 14, 0.84) 100%
+        ),
+        url("assets/capa-textura.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       border-radius: 10px 26px 26px 10px;
       box-shadow:
         -6px 0 0 #0a0a0c,
         0 25px 50px -12px rgba(0, 0, 0, 0.75),
-        inset 16px 0 26px rgba(0, 0, 0, 0.7),
-        inset 0 0 40px rgba(0, 0, 0, 0.35),
+        inset 18px 0 28px rgba(0, 0, 0, 0.72),
+        inset 0 0 42px rgba(0, 0, 0, 0.4),
         inset -2px 0 3px rgba(255, 255, 255, 0.08);
       padding: 36px 38px;
       display: flex;
@@ -92,41 +78,15 @@
       pointer-events: none;
     }
 
-    .scribble {
-      position: absolute;
-      font-family: 'Caveat', cursive;
-      color: rgba(255, 255, 255, 0.28);
-      pointer-events: none;
-      user-select: none;
-      line-height: 1.1;
-    }
-
-    /* Fonte alterada de Caveat para Space Mono */
-    .scribble.top-right {
-      top: 28px;
-      right: 34px;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.06em;
-      color: rgba(255, 255, 255, 0.42);
-      transform: none;
-    }
-
-    .scribble.mid-left {
-      top: 46%;
-      left: 38px;
-      font-size: 1.1rem;
-      color: rgba(255, 255, 255, 0.22);
-      transform: rotate(-7deg);
-    }
-
-    .scribble.bottom-note {
-      bottom: 24px;
-      left: 40px;
+    .bottom-note {
       font-family: 'Space Mono', monospace;
       font-size: 0.72rem;
       letter-spacing: 0.08em;
-      color: rgba(255, 255, 255, 0.35);
+      color: rgba(255, 255, 255, 0.38);
+      padding-left: 4px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
     }
 
     .stickers-stage {
@@ -167,12 +127,12 @@
       filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
     }
 
-    /* Estilos CSS atuais (podem ser removidos quando trocar tudo por PNG) */
+    /* Adesivo 1: Marc Xará */
     .sticker-name {
       align-self: flex-start;
       background: var(--paper);
       color: var(--ink);
-      padding: 12px 20px;
+      padding: 14px 22px;
       border-radius: 4px;
       border: 2px solid #fff;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
@@ -199,40 +159,21 @@
       line-height: 1;
     }
 
-    .sticker-name .name-sub {
-      font-size: 0.72rem;
-      color: var(--pen-blue);
-      margin-top: 5px;
-      font-weight: 700;
-    }
-
+    /* Adesivo 2: DESIGN */
     .sticker-design {
       align-self: center;
       width: 100%;
       max-width: 340px;
       background: var(--pen-blue);
       color: #ffffff;
-      padding: 26px 28px;
+      padding: 28px 28px;
       border-radius: 14px;
       border: 3px solid #ffffff;
       box-shadow:
         0 14px 30px rgba(0, 0, 0, 0.65),
         4px 4px 0 rgba(255, 255, 255, 0.15);
       transform: rotate(2.2deg);
-    }
-
-    .sticker-design .tag-top {
-      display: inline-block;
-      background: #ffffff;
-      color: var(--pen-blue);
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 99px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 10px;
-      align-self: flex-start;
+      text-align: center;
     }
 
     .sticker-design .big-label {
@@ -241,15 +182,6 @@
       font-size: clamp(2.5rem, 8vw, 3.4rem);
       letter-spacing: -0.04em;
       line-height: 0.95;
-    }
-
-    .sticker-design .desc {
-      margin-top: 10px;
-      font-size: 0.78rem;
-      opacity: 0.92;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
     .bottom-stickers {
@@ -261,10 +193,11 @@
       margin-top: 6px;
     }
 
+    /* Adesivo 3: MÚSICA */
     .sticker-music {
       background: #fef08a;
       color: var(--ink);
-      padding: 14px 20px;
+      padding: 16px 24px;
       border-radius: 50px;
       border: 2.5px solid #ffffff;
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
@@ -278,16 +211,11 @@
       letter-spacing: -0.02em;
     }
 
-    .sticker-music .mini {
-      font-size: 0.68rem;
-      color: #52525b;
-      margin-top: 2px;
-    }
-
+    /* Adesivo 4: ESCRITA */
     .sticker-writing {
       background: var(--paper);
       color: var(--ink);
-      padding: 14px 20px;
+      padding: 16px 24px;
       border-radius: 3px;
       border: 2px solid #ffffff;
       border-left: 6px solid var(--pen-red);
@@ -300,42 +228,6 @@
       font-weight: 700;
       font-size: 1.25rem;
       letter-spacing: -0.02em;
-    }
-
-    .sticker-writing .mini {
-      font-size: 0.68rem;
-      color: var(--pen-red);
-      margin-top: 2px;
-      font-weight: 700;
-    }
-
-    .deco-badge {
-      position: absolute;
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 4px;
-      pointer-events: none;
-      user-select: none;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
-    }
-
-    .deco-rec {
-      top: 155px;
-      right: 36px;
-      background: var(--pen-red);
-      color: #fff;
-      transform: rotate(11deg);
-      border: 1.5px solid #fff;
-    }
-
-    .deco-vol {
-      bottom: 165px;
-      left: 34px;
-      background: #27272a;
-      color: #e4e4e7;
-      border: 1px dashed rgba(255, 255, 255, 0.4);
-      transform: rotate(-9deg);
     }
 
     @media (max-width: 480px) {
@@ -357,21 +249,15 @@
   <main class="moleskine" aria-label="Capa do caderno de Marc Xará">
     <div class="spine-crease"></div>
 
-    <span class="scribble top-right">caderno de trabalho ↗</span>
-    <span class="scribble mid-left">* clique nos adesivos</span>
-    <span class="deco-badge deco-rec">● REC / 2026</span>
-    <span class="deco-badge deco-vol">VOL. 01</span>
-
     <div class="stickers-stage">
       <!--
-        Para usar PNG no lugar do adesivo em CSS:
+        Para usar PNG:
         <a href="sobre.html" class="sticker" style="transform: rotate(-3deg);" title="Sobre Marc Xará, CV e Contatos">
           <img src="assets/adesivo-marc-xara.png" alt="Marc Xará" class="sticker-png">
         </a>
       -->
       <a href="sobre.html" class="sticker sticker-name" title="Sobre Marc Xará, CV e Contatos">
         <span class="name-title">Marc Xará</span>
-        <span class="name-sub">sobre · cv · contato →</span>
       </a>
 
       <!--
@@ -380,12 +266,7 @@
         </a>
       -->
       <a href="design.html" class="sticker sticker-design" title="Ver projetos de Design">
-        <span class="tag-top">★ principal · behance</span>
         <span class="big-label">DESIGN</span>
-        <span class="desc">
-          <span>identidade · capas · pôsteres</span>
-          <span>abrir →</span>
-        </span>
       </a>
 
       <div class="bottom-stickers">
@@ -396,7 +277,6 @@
         -->
         <a href="musica.html" class="sticker sticker-music" title="Ver Música e Som">
           <span class="label">MÚSICA</span>
-          <span class="mini">som &amp; demos →</span>
         </a>
 
         <!--
@@ -406,12 +286,11 @@
         -->
         <a href="escrita.html" class="sticker sticker-writing" title="Ver Escrita e Notas">
           <span class="label">ESCRITA</span>
-          <span class="mini">notas &amp; letras →</span>
         </a>
       </div>
     </div>
 
-    <div class="scribble bottom-note">MARC XARÁ — PORTFÓLIO</div>
+    <div class="bottom-note">MARC XARÁ — PORTFÓLIO</div>
   </main>
 
 </body>
