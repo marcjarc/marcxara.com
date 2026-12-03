@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marc Xará — Sobre, CV &amp; Contato</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Space+Grotesk:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f7f4eb;
+            --dot: rgba(24, 24, 27, 0.22);
+            --ink: #18181b;
+            --muted: #52525b;
+            --card: #fffdf8;
+            --border: #18181b;
+            --blue: #2563eb;
+            --red: #dc2626;
+            --yellow: #fef08a;
+        }
+
+        body.dark-paper {
+            --bg: #17171a;
+            --dot: rgba(255, 255, 255, 0.14);
+            --ink: #f4f4f5;
+            --muted: #a1a1aa;
+            --card: #1f1f24;
+            --border: #3f3f46;
+            --blue: #60a5fa;
+            --red: #f87171;
+            --yellow: rgba(254, 240, 138, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg);
+            background-image: radial-gradient(var(--dot) 1.1px, transparent 1.1px);
+            background-size: 20px 20px;
+            color: var(--ink);
+            font-family: 'Space Mono', monospace;
+            padding: 24px 18px 64px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .sheet {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        /* Barra superior */
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 1.5px dashed var(--border);
+            margin-bottom: 32px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 0.78rem;
+            padding: 6px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            background: var(--card);
+            transition: transform 0.15s ease;
+        }
+
+            .nav-link:hover {
+                transform: translateY(-2px);
+            }
+
+            .nav-link.cover-btn {
+                background: #141416;
+                color: #ffffff;
+                border-color: #141416;
+                font-weight: 700;
+            }
+
+            .nav-link.active {
+                background: var(--ink);
+                color: var(--bg);
+                font-weight: 700;
+            }
+
+        .theme-btn {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1.5px solid var(--border);
+            background: var(--card);
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        /* Cabeçalho */
