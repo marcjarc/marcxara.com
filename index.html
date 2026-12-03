@@ -36,7 +36,6 @@
       overflow-x: hidden;
     }
 
-    /* Capa com textura em ~90% da escala e véu escuro reforçado em +5% */
     .moleskine {
       position: relative;
       width: 100%;
@@ -95,7 +94,6 @@
       padding: 12px 0;
     }
 
-    /* Mantém as animações de hover e clique nos adesivos */
     .sticker {
       display: inline-flex;
       flex-direction: column;
@@ -114,7 +112,6 @@
       transform: scale(0.98) !important;
     }
 
-    /* Quando você usar <img class="sticker-png" ...> dentro de .sticker */
     .sticker-png {
       display: block;
       max-width: 100%;
@@ -122,7 +119,6 @@
       filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
     }
 
-    /* Adesivo 1: Marc Xará */
     .sticker-name {
       align-self: flex-start;
       background: var(--paper);
@@ -142,7 +138,6 @@
       line-height: 1;
     }
 
-    /* Adesivo 2: DESIGN */
     .sticker-design {
       align-self: center;
       width: 100%;
@@ -176,7 +171,6 @@
       margin-top: 6px;
     }
 
-    /* Adesivo 3: MÚSICA */
     .sticker-music {
       background: #fef08a;
       color: var(--ink);
@@ -194,10 +188,18 @@
       letter-spacing: -0.02em;
     }
 
-    /* Adesivo 4: ESCRITA */
     .sticker-writing {
       background: var(--paper);
       color: var(--ink);
       padding: 16px 24px;
       border-radius: 3px;
-      border: 2px
+      border: 2px solid #ffffff;
+      border-left: 6px solid var(--pen-red);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+      transform: rotate(3.8deg);
+    }
+
+    .sticker-writing .label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size:
