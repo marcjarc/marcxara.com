@@ -202,4 +202,70 @@
     .sticker-writing .label {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      font-size:
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+      .moleskine {
+        min-height: 640px;
+        padding: 28px 26px 28px 30px;
+      }
+      .bottom-stickers {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="moleskine" aria-label="Capa do caderno de Marc Xará">
+    <div class="spine-crease"></div>
+
+    <div class="stickers-stage">
+      <!--
+        Para usar PNG:
+        <a href="sobre.html" class="sticker" style="transform: rotate(-3deg);" title="Sobre Marc Xará, CV e Contatos">
+          <img src="assets/adesivo-marc-xara.png" alt="Marc Xará" class="sticker-png">
+        </a>
+      -->
+      <a href="sobre.html" class="sticker sticker-name" title="Sobre Marc Xará, CV e Contatos">
+        <span class="name-title">Marc Xará</span>
+      </a>
+
+      <!--
+        <a href="design.html" class="sticker" style="align-self: center; max-width: 340px; transform: rotate(2.2deg);" title="Ver projetos de Design">
+          <img src="assets/adesivo-design.png" alt="Design" class="sticker-png">
+        </a>
+      -->
+      <a href="design.html" class="sticker sticker-design" title="Ver projetos de Design">
+        <span class="big-label">DESIGN</span>
+      </a>
+
+      <div class="bottom-stickers">
+        <!--
+          <a href="musica.html" class="sticker" style="transform: rotate(-4.5deg);" title="Ver Música e Som">
+            <img src="assets/adesivo-musica.png" alt="Música" class="sticker-png">
+          </a>
+        -->
+        <a href="musica.html" class="sticker sticker-music" title="Ver Música e Som">
+          <span class="label">MÚSICA</span>
+        </a>
+
+        <!--
+          <a href="escrita.html" class="sticker" style="transform: rotate(3.8deg);" title="Ver Escrita e Notas">
+            <img src="assets/adesivo-escrita.png" alt="Escrita" class="sticker-png">
+          </a>
+        -->
+        <a href="escrita.html" class="sticker sticker-writing" title="Ver Escrita e Notas">
+          <span class="label">ESCRITA</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
