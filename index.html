@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marc Xará — Portfolio</title>
+  <title>Marc Xará — Caderno</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -119,23 +119,10 @@
       filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
     }
 
-    .sticker-name {
+    .sticker-name-png {
       align-self: flex-start;
-      background: var(--paper);
-      color: var(--ink);
-      padding: 14px 22px;
-      border-radius: 4px;
-      border: 2px solid #fff;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      max-width: 210px;
       transform: rotate(-3deg);
-    }
-
-    .sticker-name .name-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 1.55rem;
-      letter-spacing: -0.03em;
-      line-height: 1;
     }
 
     .sticker-design {
@@ -226,14 +213,8 @@
     <div class="spine-crease"></div>
 
     <div class="stickers-stage">
-      <!--
-        Para usar PNG:
-        <a href="sobre.html" class="sticker" style="transform: rotate(-3deg);" title="Sobre Marc Xará, CV e Contatos">
-          <img src="assets/adesivo-marc-xara.png" alt="Marc Xará" class="sticker-png">
-        </a>
-      -->
-      <a href="sobre.html" class="sticker sticker-name" title="Sobre Marc Xará, CV e Contatos">
-        <span class="name-title">Marc Xará</span>
+      <a href="sobre.html" class="sticker sticker-name-png" title="Sobre Marc Xará, CV e Contatos">
+        <img src="assets/adesivo-marc-xara.png" alt="Marc Xará" class="sticker-png">
       </a>
 
       <!--
